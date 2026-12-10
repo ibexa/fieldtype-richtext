@@ -178,7 +178,13 @@ class Type extends FieldType implements TranslationContainerInterface
         SPIValue $value
     ) {
         return array_map(static function ($error) {
-            return new ValidationError("Validation of XML content failed:\n" . $error, null, [], 'xml');
+            return new ValidationError(
+                /** @Ignore */
+                "Validation of XML content failed:\n" . $error,
+                null,
+                [],
+                'xml'
+            );
         }, $this->inputHandler->validate($value->xml));
     }
 
