@@ -781,19 +781,19 @@ parameters:
 			path: src/lib/RichText/Converter/Link.php
 
 		-
-			message: '#^Offset 1 might not exist on array\{\}\|list\{0\: string, 1\?\: string, 2\?\: string, 3\?\: string\}\.$#'
+			message: '#^Offset 1 might not exist on array\{\}\|list\{0\: string, 1\?\: ''''\|non\-falsy\-string, 2\?\: string, 3\?\: string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
 			path: src/lib/RichText/Converter/Link.php
 
 		-
-			message: '#^Offset 2 might not exist on array\{\}\|list\{0\: string, 1\?\: string, 2\?\: string, 3\?\: string\}\.$#'
+			message: '#^Offset 2 might not exist on array\{\}\|list\{0\: string, 1\?\: ''''\|non\-falsy\-string, 2\?\: string, 3\?\: string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
 			path: src/lib/RichText/Converter/Link.php
 
 		-
-			message: '#^Offset 3 might not exist on array\{\}\|list\{0\: string, 1\?\: string, 2\?\: string, 3\?\: string\}\.$#'
+			message: '#^Offset 3 might not exist on array\{\}\|list\{0\: string, 1\?\: ''''\|non\-falsy\-string, 2\?\: string, 3\?\: string\}\.$#'
 			identifier: offsetAccess.notFound
 			count: 1
 			path: src/lib/RichText/Converter/Link.php
