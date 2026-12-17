@@ -2,6 +2,7 @@ import { Plugin, clickOutsideHandler } from 'ckeditor5';
 
 import IbexaCustomAttributesFormView from './ui/custom-attributes-form-view';
 import IbexaButtonView from '../common/button-view/button-view';
+import { getFittedBalloonPositions } from '../helpers/balloon-position-helper';
 import { setPanelContentMaxHeight } from '../helpers/custom-panel-helper';
 
 import { getCustomAttributesElementConfig, getCustomClassesElementConfig } from './helpers/config-helper';
@@ -142,6 +143,8 @@ class IbexaAttributesUI extends Plugin {
         });
 
         this.balloon.updatePosition(this.getBalloonPositionData());
+        // 'change:top' is not fired when the form is reopened at the same top position
+        setPanelContentMaxHeight(this.balloon.view);
 
         clickOutsideHandler({
             emitter: this.formView,
@@ -156,7 +159,10 @@ class IbexaAttributesUI extends Plugin {
         const viewDocument = view.document;
         const range = viewDocument.selection.getFirstRange();
 
-        return { target: view.domConverter.viewRangeToDom(range) };
+        return {
+            target: view.domConverter.viewRangeToDom(range),
+            positions: getFittedBalloonPositions(),
+        };
     }
 
     init() {

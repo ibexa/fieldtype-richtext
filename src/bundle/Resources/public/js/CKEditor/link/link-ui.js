@@ -3,6 +3,7 @@ import { Plugin, clickOutsideHandler, ClickObserver, findAttributeRange } from '
 import IbexaLinkFormView from './ui/link-form-view';
 import IbexaButtonView from '../common/button-view/button-view';
 import { getCustomAttributesConfig, getCustomClassesConfig } from '../custom-attributes/helpers/config-helper';
+import { fitBalloonContentHeight, getFittedBalloonPositions } from '../helpers/balloon-position-helper';
 
 const { Translator } = window;
 
@@ -160,6 +161,8 @@ class IbexaLinkUI extends Plugin {
             position: this.getBalloonPositionData(),
         });
 
+        fitBalloonContentHeight(this.formView.element, this.editor.ui.viewportOffset.visualTop);
+
         this.balloon.updatePosition(this.getBalloonPositionData());
         this.watchKeyboardLinkExit();
     }
@@ -199,7 +202,10 @@ class IbexaLinkUI extends Plugin {
         const viewDocument = view.document;
         const range = viewDocument.selection.getFirstRange();
 
-        return { target: view.domConverter.viewRangeToDom(range) };
+        return {
+            target: view.domConverter.viewRangeToDom(range),
+            positions: getFittedBalloonPositions(),
+        };
     }
 
     enableUserBalloonInteractions() {

@@ -2,6 +2,7 @@ import { Plugin, clickOutsideHandler } from 'ckeditor5';
 
 import IbexaAnchorFormView from './ui/anchor-form-view';
 import IbexaButtonView from '../common/button-view/button-view';
+import { fitBalloonContentHeight, getFittedBalloonPositions } from '../helpers/balloon-position-helper';
 
 const { Translator } = window;
 const ANCHOR_PATTERN = /^[A-Za-z][A-Za-z0-9\-_.]*$/;
@@ -106,6 +107,8 @@ class IbexaAnchorUI extends Plugin {
             position: this.getBalloonPositionData(),
         });
 
+        fitBalloonContentHeight(this.formView.element, this.editor.ui.viewportOffset.visualTop);
+
         this.balloon.updatePosition(this.getBalloonPositionData());
     }
 
@@ -119,7 +122,10 @@ class IbexaAnchorUI extends Plugin {
         const viewDocument = view.document;
         const range = viewDocument.selection.getFirstRange();
 
-        return { target: view.domConverter.viewRangeToDom(range) };
+        return {
+            target: view.domConverter.viewRangeToDom(range),
+            positions: getFittedBalloonPositions(),
+        };
     }
 
     enableUserBalloonInteractions() {
