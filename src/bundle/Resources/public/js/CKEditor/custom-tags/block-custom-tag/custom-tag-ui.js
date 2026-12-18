@@ -1,5 +1,6 @@
 import { Plugin, clickOutsideHandler, ClickObserver } from 'ckeditor5';
 
+import { getFittedBalloonPositions } from '../../helpers/balloon-position-helper';
 import { setPanelContentMaxHeight } from '../../helpers/custom-panel-helper';
 import IbexaCustomTagFormView from '../ui/custom-tag-form-view';
 import IbexaCustomTagAttributesView from '../ui/custom-tag-attributes-view';
@@ -122,7 +123,7 @@ class IbexaCustomTagUI extends Plugin {
         });
 
         this.listenTo(formView, 'ibexa-ckeditor-update-balloon-position', () => {
-            this.balloon.updatePosition(this.getBalloonPositionData());
+            this.updateBalloon();
         });
 
         return formView;
@@ -139,7 +140,7 @@ class IbexaCustomTagUI extends Plugin {
             position: { target },
         });
 
-        this.balloon.updatePosition(this.getBalloonPositionData());
+        this.updateBalloon();
     }
 
     hideAttributes() {
@@ -173,7 +174,7 @@ class IbexaCustomTagUI extends Plugin {
             position: this.getBalloonPositionData(),
         });
 
-        this.balloon.updatePosition(this.getBalloonPositionData());
+        this.updateBalloon();
     }
 
     hideForm() {
@@ -204,7 +205,15 @@ class IbexaCustomTagUI extends Plugin {
         const viewDocument = view.document;
         const range = viewDocument.selection.getFirstRange();
 
-        return { target: view.domConverter.viewRangeToDom(range) };
+        return {
+            target: view.domConverter.viewRangeToDom(range),
+            positions: getFittedBalloonPositions(),
+        };
+    }
+
+    updateBalloon() {
+        this.balloon.updatePosition(this.getBalloonPositionData());
+        setPanelContentMaxHeight(this.balloon.view);
     }
 
     addCustomTag() {
