@@ -143,7 +143,6 @@ class IbexaAttributesUI extends Plugin {
         });
 
         this.balloon.updatePosition(this.getBalloonPositionData());
-        // 'change:top' is not fired when the form is reopened at the same top position
         setPanelContentMaxHeight(this.balloon.view);
 
         clickOutsideHandler({

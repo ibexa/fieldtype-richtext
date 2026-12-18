@@ -20,10 +20,6 @@ const createFittedPosition = (positioningFunction) => (targetRect, balloonRect, 
     };
 };
 
-/**
- * CKEditor's default positions are only aligned to the target, so in narrow viewports (e.g. Page Builder's block
- * configuration iframe) a balloon can be cut off at the side edges. Fitted positions are used when no default one fits.
- */
 const getFittedBalloonPositions = () => {
     const {
         southArrowNorth,
